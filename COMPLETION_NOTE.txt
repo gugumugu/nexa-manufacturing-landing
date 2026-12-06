@@ -1,0 +1,11 @@
+Project: Code Single-Page React Web Application Layout — Nexa Manufacturing Unit India
+Job ID: nORgNuMLgCFCzNsn34J1          Agreed compensation: INR 885          Deadline: 07 December 2026
+
+Completion status: Development and Chromium QA complete (110/110 automated checks on a stand-in build of the final source).
+Owner-run local Windows results: install, tests 6/6, Vite build, npm audit 0 vulnerabilities, preview OK.
+Pending verification: Firefox/Edge, axe-core, Lighthouse mobile Performance (> 85 required), production-build QA re-run,
+GitHub push, Vercel deployment, live-site and reviewer-access checks. No scores or URLs are claimed before verification.
+Colour note: eyebrow and card numbers use #00756F (AA contrast) instead of #007E78 — flagged for client approval.
+
+GitHub repository URL: <PENDING - add after push>
+Live deployment URL:   <PENDING - add after Vercel deploy>

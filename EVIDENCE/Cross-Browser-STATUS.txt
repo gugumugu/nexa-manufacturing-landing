@@ -1,0 +1,9 @@
+Cross-browser evidence: PARTIAL
+- Chromium 158.0.8127.88 (Playwright 1.63.0, Linux): EXECUTED against a stand-in bundle of the real source. Files: *.png, qa-results-chromium.json.
+- Firefox / Edge: NOT EXECUTED (no Firefox in the assistant's sandbox, no network). PENDING on Windows:
+    npm i --no-save playwright axe-core
+    npx playwright install chromium firefox
+    npm run build
+    node qa/run-qa.mjs dist EVIDENCE chromium
+    node qa/run-qa.mjs dist EVIDENCE firefox
+  (Edge alternative: manual run of the T02-T05 checklist in DEPLOYMENT.md; record version from edge://settings/help)

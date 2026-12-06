@@ -1,0 +1,5 @@
+Lighthouse mobile Performance: NOT EXECUTED (no Lighthouse/network in the assistant's sandbox). NO score is claimed.
+The only performance numbers in this package are the raw Chromium probe in perf-probe-standin.txt (explicitly NOT Lighthouse,
+measured on a stand-in bundle). Run on Windows after `npm run build` + `npm run preview` (second window):
+  npx lighthouse http://localhost:4173 --form-factor=mobile --only-categories=performance --output=html --output=json --output-path=./EVIDENCE/Lighthouse-Mobile --chrome-flags="--headless=new"
+Record the real score from EVIDENCE/Lighthouse-Mobile.report.json (categories.performance.score x 100); repeat 3 times, use the median.

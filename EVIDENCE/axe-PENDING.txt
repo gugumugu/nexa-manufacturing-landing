@@ -1,0 +1,3 @@
+axe-core: NOT EXECUTED (axe-core not installable offline in the assistant's sandbox). Script provided and untested here:
+  npm i --no-save playwright axe-core ; npx playwright install chromium firefox ; npm run build
+  node qa/axe-audit.mjs dist EVIDENCE chromium     -> writes EVIDENCE/axe-report-chromium.json (4 viewports x initial/errors/confirmed)

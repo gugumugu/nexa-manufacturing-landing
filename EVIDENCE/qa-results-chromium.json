@@ -1,0 +1,956 @@
+{
+  "browser": "chromium 158.0.8127.88",
+  "root": "dist-standin",
+  "tests": {
+    "T01": [
+      {
+        "name": "Desktop-1440: no horizontal overflow",
+        "pass": true,
+        "detail": "scrollWidth 1440 / viewport 1440"
+      },
+      {
+        "name": "Desktop-1440: no clipped/outside elements",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "name": "Desktop-1440: cards not overlapping, header items not overlapping",
+        "pass": true
+      },
+      {
+        "name": "Desktop-1440: illustration aspect preserved (600x340 = 1.765)",
+        "pass": true,
+        "detail": "ratio 1.765"
+      },
+      {
+        "name": "Desktop-1440: side padding",
+        "pass": true,
+        "detail": "content left edge 120px"
+      },
+      {
+        "name": "Desktop hero is two columns",
+        "pass": true,
+        "detail": "copy x120 / image x750"
+      },
+      {
+        "name": "Desktop side padding = 120px",
+        "pass": true,
+        "detail": "120px"
+      },
+      {
+        "name": "Desktop capability cards in 3 columns",
+        "pass": true
+      },
+      {
+        "name": "Tablet-768: no horizontal overflow",
+        "pass": true,
+        "detail": "scrollWidth 768 / viewport 768"
+      },
+      {
+        "name": "Tablet-768: no clipped/outside elements",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "name": "Tablet-768: cards not overlapping, header items not overlapping",
+        "pass": true
+      },
+      {
+        "name": "Tablet-768: illustration aspect preserved (600x340 = 1.765)",
+        "pass": true,
+        "detail": "ratio 1.765"
+      },
+      {
+        "name": "Tablet-768: side padding",
+        "pass": true,
+        "detail": "content left edge 59px"
+      },
+      {
+        "name": "Tablet layout fits (see overflow result)",
+        "pass": true,
+        "detail": "hero 321px copy + 306px image, cards 206px wide"
+      },
+      {
+        "name": "Mobile-390: no horizontal overflow",
+        "pass": true,
+        "detail": "scrollWidth 390 / viewport 390"
+      },
+      {
+        "name": "Mobile-390: no clipped/outside elements",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "name": "Mobile-390: cards not overlapping, header items not overlapping",
+        "pass": true
+      },
+      {
+        "name": "Mobile-390: illustration aspect preserved (600x340 = 1.765)",
+        "pass": true,
+        "detail": "ratio 1.765"
+      },
+      {
+        "name": "Mobile-390: side padding",
+        "pass": true,
+        "detail": "content left edge 24px"
+      },
+      {
+        "name": "Mobile hero is stacked",
+        "pass": true
+      },
+      {
+        "name": "Mobile side padding = 24px",
+        "pass": true,
+        "detail": "24px"
+      },
+      {
+        "name": "Mobile-320: no horizontal overflow",
+        "pass": true,
+        "detail": "scrollWidth 320 / viewport 320"
+      },
+      {
+        "name": "Mobile-320: no clipped/outside elements",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "name": "Mobile-320: cards not overlapping, header items not overlapping",
+        "pass": true
+      },
+      {
+        "name": "Mobile-320: illustration aspect preserved (600x340 = 1.765)",
+        "pass": true,
+        "detail": "ratio 1.765"
+      },
+      {
+        "name": "Mobile-320: side padding",
+        "pass": true,
+        "detail": "content left edge 24px"
+      }
+    ],
+    "T06": [
+      {
+        "name": "Desktop-1440: no console errors/warnings/failed requests on load",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "name": "Tablet-768: no console errors/warnings/failed requests on load",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "name": "Mobile-390: no console errors/warnings/failed requests on load",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "name": "Mobile-320: no console errors/warnings/failed requests on load",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "name": "1440: no console errors/warnings after form flows",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "name": "390: no console errors/warnings after form flows",
+        "pass": true,
+        "detail": "none"
+      }
+    ],
+    "T02": [
+      {
+        "name": "1440: header Register -> #registration",
+        "pass": true,
+        "detail": "http://localhost:4180/#registration"
+      },
+      {
+        "name": "1440: hero Register interest -> #registration",
+        "pass": true,
+        "detail": "http://localhost:4180/#registration"
+      },
+      {
+        "name": "1440: Capabilities -> #capabilities",
+        "pass": true,
+        "detail": "http://localhost:4180/#capabilities"
+      },
+      {
+        "name": "390: header Register -> #registration",
+        "pass": true,
+        "detail": "http://localhost:4180/#registration"
+      },
+      {
+        "name": "390: hero Register interest -> #registration",
+        "pass": true,
+        "detail": "http://localhost:4180/#registration"
+      },
+      {
+        "name": "390: Capabilities link hidden on mobile (per reference)",
+        "pass": true
+      },
+      {
+        "name": "Mobile header button reads \"Register\"",
+        "pass": true,
+        "detail": "Register"
+      }
+    ],
+    "T03": [
+      {
+        "name": "1440: empty submission shows 4 field errors",
+        "pass": true,
+        "detail": "{\"n\":\"Enter your full name.\",\"e\":\"Enter your work email.\",\"c\":\"Enter your company name.\",\"i\":\"Select an area of interest.\"}"
+      },
+      {
+        "name": "1440: focus moves to first invalid field",
+        "pass": true,
+        "detail": "name"
+      },
+      {
+        "name": "1440: no confirmation on invalid submit",
+        "pass": true
+      },
+      {
+        "name": "1440: invalid email rejected, only email flagged",
+        "pass": true,
+        "detail": "Enter a valid email address, for example name@example.com."
+      },
+      {
+        "name": "1440: entered values preserved after invalid submit",
+        "pass": true,
+        "detail": "Asha Test|not-an-email|Sample Works|Quality inspection"
+      },
+      {
+        "name": "1440: focus on invalid email",
+        "pass": true
+      },
+      {
+        "name": "1440: whitespace-only values rejected",
+        "pass": true
+      },
+      {
+        "name": "1440: 1-char name/company (after trim) rejected",
+        "pass": true,
+        "detail": "Full name must be at least 2 characters. / Company must be at least 2 characters."
+      },
+      {
+        "name": "1440: missing capability rejected",
+        "pass": true,
+        "detail": "Select an area of interest."
+      },
+      {
+        "name": "1440: option outside supplied list rejected",
+        "pass": true,
+        "detail": "Select one of the listed capabilities."
+      },
+      {
+        "name": "390: empty submission shows 4 field errors",
+        "pass": true,
+        "detail": "{\"n\":\"Enter your full name.\",\"e\":\"Enter your work email.\",\"c\":\"Enter your company name.\",\"i\":\"Select an area of interest.\"}"
+      },
+      {
+        "name": "390: focus moves to first invalid field",
+        "pass": true,
+        "detail": "name"
+      },
+      {
+        "name": "390: no confirmation on invalid submit",
+        "pass": true
+      },
+      {
+        "name": "390: invalid email rejected, only email flagged",
+        "pass": true,
+        "detail": "Enter a valid email address, for example name@example.com."
+      },
+      {
+        "name": "390: entered values preserved after invalid submit",
+        "pass": true,
+        "detail": "Asha Test|not-an-email|Sample Works|Quality inspection"
+      },
+      {
+        "name": "390: focus on invalid email",
+        "pass": true
+      },
+      {
+        "name": "390: whitespace-only values rejected",
+        "pass": true
+      },
+      {
+        "name": "390: 1-char name/company (after trim) rejected",
+        "pass": true,
+        "detail": "Full name must be at least 2 characters. / Company must be at least 2 characters."
+      },
+      {
+        "name": "390: missing capability rejected",
+        "pass": true,
+        "detail": "Select an area of interest."
+      },
+      {
+        "name": "390: option outside supplied list rejected",
+        "pass": true,
+        "detail": "Select one of the listed capabilities."
+      }
+    ],
+    "T05": [
+      {
+        "name": "1440: aria-invalid + aria-describedby link each field to its error",
+        "pass": true
+      },
+      {
+        "name": "1440: error clears once the field is corrected",
+        "pass": true
+      },
+      {
+        "name": "1440: live region present before submit (role=status, aria-live=polite, empty)",
+        "pass": true,
+        "detail": "[\"status\",\"polite\",\"\"]"
+      },
+      {
+        "name": "390: aria-invalid + aria-describedby link each field to its error",
+        "pass": true
+      },
+      {
+        "name": "390: error clears once the field is corrected",
+        "pass": true
+      },
+      {
+        "name": "390: live region present before submit (role=status, aria-live=polite, empty)",
+        "pass": true,
+        "detail": "[\"status\",\"polite\",\"\"]"
+      },
+      {
+        "name": "1440: logical Tab order",
+        "pass": true,
+        "detail": "Capabilities > Register interest > Register interest > Full name > Work email > Company > Area of interest > Submit registration"
+      },
+      {
+        "name": "1440: visible focus outline on every focused control",
+        "pass": true,
+        "detail": "solid 3px, solid 3px, solid 3px, solid 3px, solid 3px, solid 3px, solid 3px, solid 3px, none 3px"
+      },
+      {
+        "name": "1440: Enter submits form via keyboard & focuses first invalid",
+        "pass": true
+      },
+      {
+        "name": "1440: every control has an associated <label>",
+        "pass": true,
+        "detail": "Full name, Work email, Company, Area of interest"
+      },
+      {
+        "name": "Illustration has meaningful alt text",
+        "pass": true,
+        "detail": "Illustration of an industrial robotic arm above a conveyor belt carrying two assembly units, with a monitoring screen showing a trend line."
+      },
+      {
+        "name": "Landmarks & heading structure (header, nav, main, footer, 1xh1, 2xh2, 3xh3)",
+        "pass": true,
+        "detail": "{\"header\":true,\"nav\":true,\"main\":1,\"footer\":true,\"h1\":1,\"h2\":2,\"h3\":3,\"lang\":\"en\",\"logoAlt\":\"\"}"
+      },
+      {
+        "name": "All interactive controls >= 44px tall",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "390: logical Tab order",
+        "pass": true,
+        "detail": "Register > Register interest > Full name > Work email > Company > Area of interest > Submit registration"
+      },
+      {
+        "name": "390: visible focus outline on every focused control",
+        "pass": true,
+        "detail": "solid 3px, solid 3px, solid 3px, solid 3px, solid 3px, solid 3px, solid 3px, none 3px, solid 3px"
+      },
+      {
+        "name": "390: Enter submits form via keyboard & focuses first invalid",
+        "pass": true
+      },
+      {
+        "name": "390: every control has an associated <label>",
+        "pass": true,
+        "detail": "Full name, Work email, Company, Area of interest"
+      },
+      {
+        "name": "Contrast AA 4.5: teal-text (#00756F) 13px bold on pale green",
+        "pass": true,
+        "detail": "4.9:1"
+      },
+      {
+        "name": "Contrast AA 4.5: body on white",
+        "pass": true,
+        "detail": "11.91:1"
+      },
+      {
+        "name": "Contrast AA 4.5: navy on white",
+        "pass": true,
+        "detail": "14.55:1"
+      },
+      {
+        "name": "Contrast AA 4.5: white on teal button",
+        "pass": true,
+        "detail": "4.93:1"
+      },
+      {
+        "name": "Contrast AA 4.5: body on pale green",
+        "pass": true,
+        "detail": "10.5:1"
+      },
+      {
+        "name": "Contrast AA 4.5: white on navy",
+        "pass": true,
+        "detail": "14.55:1"
+      },
+      {
+        "name": "Contrast AA 4.5: soft text on navy",
+        "pass": true,
+        "detail": "11.84:1"
+      },
+      {
+        "name": "Contrast AA 4.5: error text on navy",
+        "pass": true,
+        "detail": "9.97:1"
+      },
+      {
+        "name": "Contrast AA 4.5: placeholder on white",
+        "pass": true,
+        "detail": "6.23:1"
+      },
+      {
+        "name": "Contrast AA 4.5: navy on pale (confirmation)",
+        "pass": true,
+        "detail": "12.82:1"
+      },
+      {
+        "name": "Contrast AA 4.5: teal link hover on white",
+        "pass": true,
+        "detail": "4.93:1"
+      },
+      {
+        "name": "Contrast AA 4.5: white on teal under brightness(.88) hover ~",
+        "pass": true,
+        "detail": "6.11:1"
+      }
+    ],
+    "T04": [
+      {
+        "name": "1440: exact confirmation text",
+        "pass": true,
+        "detail": "Thank you for registering your interest."
+      },
+      {
+        "name": "1440: helper text present",
+        "pass": true
+      },
+      {
+        "name": "1440: no network request on submit",
+        "pass": true,
+        "detail": "zero requests"
+      },
+      {
+        "name": "1440: no navigation / reload (marker kept, URL unchanged)",
+        "pass": true,
+        "detail": "http://localhost:4180/"
+      },
+      {
+        "name": "1440: form cleared, nothing persisted",
+        "pass": true
+      },
+      {
+        "name": "390: exact confirmation text",
+        "pass": true,
+        "detail": "Thank you for registering your interest."
+      },
+      {
+        "name": "390: helper text present",
+        "pass": true
+      },
+      {
+        "name": "390: no network request on submit",
+        "pass": true,
+        "detail": "zero requests"
+      },
+      {
+        "name": "390: no navigation / reload (marker kept, URL unchanged)",
+        "pass": true,
+        "detail": "http://localhost:4180/"
+      },
+      {
+        "name": "390: form cleared, nothing persisted",
+        "pass": true
+      }
+    ],
+    "INFO": [
+      {
+        "name": "ORIGINAL brand teal on pale green (reference only, known 4.35)",
+        "pass": true,
+        "detail": "4.35:1 (not used for text any more)"
+      }
+    ],
+    "SEC": [
+      {
+        "name": "header content-security-policy present",
+        "pass": true,
+        "detail": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; f"
+      },
+      {
+        "name": "header x-content-type-options present",
+        "pass": true,
+        "detail": "nosniff"
+      },
+      {
+        "name": "header x-frame-options present",
+        "pass": true,
+        "detail": "DENY"
+      },
+      {
+        "name": "header referrer-policy present",
+        "pass": true,
+        "detail": "strict-origin-when-cross-origin"
+      },
+      {
+        "name": "header permissions-policy present",
+        "pass": true,
+        "detail": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+      },
+      {
+        "name": "header strict-transport-security present",
+        "pass": true,
+        "detail": "max-age=63072000; includeSubDomains"
+      },
+      {
+        "name": "header x-robots-tag present",
+        "pass": true,
+        "detail": "noindex, nofollow"
+      },
+      {
+        "name": "meta robots noindex present",
+        "pass": true
+      },
+      {
+        "name": "no CSP violations while page renders & form works",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "name": "CSP does not block form flow (confirmation shown, no violations)",
+        "pass": true
+      },
+      {
+        "name": "robots.txt disallows all",
+        "pass": true,
+        "detail": "User-agent: * Disallow: /"
+      }
+    ]
+  },
+  "Desktop-1440": {
+    "sw": 1440,
+    "vw": 1440,
+    "bad": [],
+    "overlap": false,
+    "headerOverlap": false,
+    "brand": {
+      "x": 120,
+      "y": 21,
+      "w": 129,
+      "h": 36
+    },
+    "nav": {
+      "x": 939,
+      "y": 17,
+      "w": 381,
+      "h": 44
+    },
+    "hero": {
+      "x": 0,
+      "y": 78,
+      "w": 1440,
+      "h": 411
+    },
+    "heroImg": {
+      "x": 750,
+      "y": 122,
+      "w": 570,
+      "h": 323
+    },
+    "heroCopy": {
+      "x": 120,
+      "y": 131,
+      "w": 598,
+      "h": 305
+    },
+    "cap": {
+      "x": 0,
+      "y": 489,
+      "w": 1440,
+      "h": 300
+    },
+    "card0": {
+      "x": 120,
+      "y": 578,
+      "w": 389,
+      "h": 132
+    },
+    "reg": {
+      "x": 0,
+      "y": 789,
+      "w": 1440,
+      "h": 349
+    },
+    "name": {
+      "x": 715,
+      "y": 847,
+      "w": 293,
+      "h": 44
+    },
+    "email": {
+      "x": 1027,
+      "y": 847,
+      "w": 293,
+      "h": 44
+    },
+    "submit": {
+      "x": 715,
+      "y": 995,
+      "w": 190,
+      "h": 44
+    },
+    "footer": {
+      "x": 0,
+      "y": 1137,
+      "w": 1440,
+      "h": 76
+    },
+    "total": 1213,
+    "pad": 120,
+    "imgNatural": [
+      265,
+      150
+    ],
+    "imgRatio": 1.765,
+    "heroStacked": false,
+    "hasLinkGrid": "grid"
+  },
+  "Tablet-768": {
+    "sw": 768,
+    "vw": 768,
+    "bad": [],
+    "overlap": false,
+    "headerOverlap": false,
+    "brand": {
+      "x": 59,
+      "y": 21,
+      "w": 129,
+      "h": 36
+    },
+    "nav": {
+      "x": 394,
+      "y": 17,
+      "w": 316,
+      "h": 44
+    },
+    "hero": {
+      "x": 0,
+      "y": 78,
+      "w": 768,
+      "h": 358
+    },
+    "heroImg": {
+      "x": 404,
+      "y": 170,
+      "w": 306,
+      "h": 173
+    },
+    "heroCopy": {
+      "x": 59,
+      "y": 122,
+      "w": 321,
+      "h": 270
+    },
+    "cap": {
+      "x": 0,
+      "y": 436,
+      "w": 768,
+      "h": 269
+    },
+    "card0": {
+      "x": 59,
+      "y": 519,
+      "w": 206,
+      "h": 132
+    },
+    "reg": {
+      "x": 0,
+      "y": 705,
+      "w": 768,
+      "h": 419
+    },
+    "name": {
+      "x": 59,
+      "y": 846,
+      "w": 315,
+      "h": 44
+    },
+    "email": {
+      "x": 394,
+      "y": 846,
+      "w": 315,
+      "h": 44
+    },
+    "submit": {
+      "x": 59,
+      "y": 994,
+      "w": 190,
+      "h": 44
+    },
+    "footer": {
+      "x": 0,
+      "y": 1124,
+      "w": 768,
+      "h": 76
+    },
+    "total": 1200,
+    "pad": 59,
+    "imgNatural": [
+      265,
+      150
+    ],
+    "imgRatio": 1.765,
+    "heroStacked": false,
+    "hasLinkGrid": "grid"
+  },
+  "Mobile-390": {
+    "sw": 390,
+    "vw": 390,
+    "bad": [],
+    "overlap": false,
+    "headerOverlap": false,
+    "brand": {
+      "x": 24,
+      "y": 21,
+      "w": 129,
+      "h": 36
+    },
+    "nav": {
+      "x": 256,
+      "y": 17,
+      "w": 110,
+      "h": 44
+    },
+    "hero": {
+      "x": 0,
+      "y": 78,
+      "w": 390,
+      "h": 539
+    },
+    "heroImg": {
+      "x": 24,
+      "y": 379,
+      "w": 342,
+      "h": 194
+    },
+    "heroCopy": {
+      "x": 24,
+      "y": 110,
+      "w": 342,
+      "h": 245
+    },
+    "cap": {
+      "x": 0,
+      "y": 617,
+      "w": 390,
+      "h": 440
+    },
+    "card0": {
+      "x": 24,
+      "y": 688,
+      "w": 342,
+      "h": 102
+    },
+    "reg": {
+      "x": 0,
+      "y": 1057,
+      "w": 390,
+      "h": 578
+    },
+    "name": {
+      "x": 24,
+      "y": 1194,
+      "w": 342,
+      "h": 44
+    },
+    "email": {
+      "x": 24,
+      "y": 1278,
+      "w": 342,
+      "h": 44
+    },
+    "submit": {
+      "x": 24,
+      "y": 1511,
+      "w": 190,
+      "h": 44
+    },
+    "footer": {
+      "x": 0,
+      "y": 1635,
+      "w": 390,
+      "h": 84
+    },
+    "total": 1718,
+    "pad": 24,
+    "imgNatural": [
+      265,
+      150
+    ],
+    "imgRatio": 1.765,
+    "heroStacked": true,
+    "hasLinkGrid": "grid"
+  },
+  "Mobile-320": {
+    "sw": 320,
+    "vw": 320,
+    "bad": [],
+    "overlap": false,
+    "headerOverlap": false,
+    "brand": {
+      "x": 24,
+      "y": 21,
+      "w": 129,
+      "h": 36
+    },
+    "nav": {
+      "x": 186,
+      "y": 17,
+      "w": 110,
+      "h": 44
+    },
+    "hero": {
+      "x": 0,
+      "y": 78,
+      "w": 320,
+      "h": 499
+    },
+    "heroImg": {
+      "x": 24,
+      "y": 379,
+      "w": 272,
+      "h": 154
+    },
+    "heroCopy": {
+      "x": 24,
+      "y": 110,
+      "w": 272,
+      "h": 245
+    },
+    "cap": {
+      "x": 0,
+      "y": 577,
+      "w": 320,
+      "h": 440
+    },
+    "card0": {
+      "x": 24,
+      "y": 648,
+      "w": 272,
+      "h": 102
+    },
+    "reg": {
+      "x": 0,
+      "y": 1017,
+      "w": 320,
+      "h": 578
+    },
+    "name": {
+      "x": 24,
+      "y": 1154,
+      "w": 272,
+      "h": 44
+    },
+    "email": {
+      "x": 24,
+      "y": 1239,
+      "w": 272,
+      "h": 44
+    },
+    "submit": {
+      "x": 24,
+      "y": 1471,
+      "w": 190,
+      "h": 44
+    },
+    "footer": {
+      "x": 0,
+      "y": 1595,
+      "w": 320,
+      "h": 84
+    },
+    "total": 1679,
+    "pad": 24,
+    "imgNatural": [
+      265,
+      150
+    ],
+    "imgRatio": 1.765,
+    "heroStacked": true,
+    "hasLinkGrid": "grid"
+  },
+  "links1440": [
+    [
+      "Capabilities",
+      "#capabilities",
+      true
+    ],
+    [
+      "Register interest",
+      "#registration",
+      true
+    ],
+    [
+      "Register interest",
+      "#registration",
+      true
+    ]
+  ],
+  "links390": [
+    [
+      "Capabilities",
+      "#capabilities",
+      false
+    ],
+    [
+      "Register interest",
+      "#registration",
+      true
+    ],
+    [
+      "Register interest",
+      "#registration",
+      true
+    ]
+  ],
+  "contrast": {
+    "teal-text (#00756F) 13px bold on pale green": 4.9,
+    "ORIGINAL brand teal on pale green (reference only, known 4.35)": 4.35,
+    "body on white": 11.91,
+    "navy on white": 14.55,
+    "white on teal button": 4.93,
+    "body on pale green": 10.5,
+    "white on navy": 14.55,
+    "soft text on navy": 11.84,
+    "error text on navy": 9.97,
+    "placeholder on white": 6.23,
+    "navy on pale (confirmation)": 12.82,
+    "teal link hover on white": 4.93,
+    "white on teal under brightness(.88) hover ~": 6.11
+  },
+  "requestsServed": [
+    "/",
+    "/static/main.css",
+    "/static/main.js",
+    "/assets/logo.svg",
+    "/assets/manufacturing.svg",
+    "/robots.txt"
+  ]
+}

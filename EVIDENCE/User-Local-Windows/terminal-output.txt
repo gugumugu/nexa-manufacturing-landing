@@ -1,0 +1,7 @@
+(Owner-reported, Windows PowerShell, Node/npm per owner's machine; transcribed from the owner's message)
+npm install        -> added 65 packages, audited 66 packages in 4m; found 0 vulnerabilities
+npm test           -> 6 tests, 6 pass, 0 fail
+npm run build      -> vite v6.4.6; dist/index.html 0.68 kB (gzip 0.39); dist/assets/index-TJVR3ipV.js 231.11 kB (gzip 72.02)
+npm audit --omit=dev -> found 0 vulnerabilities
+npm audit          -> found 0 vulnerabilities
+npm run preview    -> Local: http://localhost:4173/

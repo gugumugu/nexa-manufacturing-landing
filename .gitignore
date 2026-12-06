@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-standin/
+.env
+.env.*
+.DS_Store
+*.log
+.vercel/
+Thumbs.db
+# Confidential client briefing materials must never be committed
+INPUT_FILES/
+START_HERE.txt
+SUBMISSION_CHECKLIST.txt

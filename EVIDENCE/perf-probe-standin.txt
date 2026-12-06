@@ -1,0 +1,2 @@
+Chromium mobile-emulated (Slow-4G-like, 4x CPU) raw metrics: {"fcp":1940,"lcp":2052,"cls":0}
+dist-standin/assets/logo.svg                  182 B raw      166 B gzip

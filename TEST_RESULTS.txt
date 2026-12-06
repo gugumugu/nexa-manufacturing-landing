@@ -1,0 +1,67 @@
+NEXA MANUFACTURING — TEST RESULTS (final)                       Job ID: nORgNuMLgCFCzNsn34J1
+Status words: PASSED / FAILED / PARTIAL / PENDING / NOT EXECUTED. Nothing is estimated or fabricated.
+
+=====================================================================================================
+SECTION A — OWNER-REPORTED LOCAL WINDOWS RESULTS (supplied by the owner; NOT independently verified by the assistant)
+=====================================================================================================
+npm install: PASSED (65 packages, 0 vulnerabilities)        npm test: PASSED (6/6)
+npm run build (Vite 6.4.6): PASSED  JS 231.11 kB / gzip 72.02 kB, HTML 0.68 kB / gzip 0.39 kB
+npm audit --omit=dev: PASSED (0 vulnerabilities)             npm audit: PASSED (0 vulnerabilities)
+npm run preview: PASSED (opened at http://localhost:4173)
+Visual check of desktop/tablet/390px layouts and confirmation message: reported OK.
+Evidence: EVIDENCE/User-Local-Windows/ (3 screenshots + transcribed terminal output; captures are 832px/1240px/390px wide).
+(Phase 1 package had no lockfile; the owner's generated package-lock.json was not received by the assistant — see Limitations.)
+
+=====================================================================================================
+SECTION B — ASSISTANT'S INDEPENDENTLY EXECUTED TESTS
+=====================================================================================================
+Environment: Linux sandbox, Playwright 1.63.0, Chromium 158.0.8127.88 (headless), Node v22.23.5, no network.
+IMPORTANT: Vite could not be installed there, so the real src/ was bundled with esbuild + React 19.2.8
+(qa/standin-build.mjs, "stand-in build") and served by qa/serve.mjs WITH the real vercel.json headers applied.
+This is not the production Vite build; production-build re-verification is PENDING on Windows (commands below).
+Automated run: qa/run-qa.mjs -> 110 checks, 110 passed, 0 failed (EVIDENCE/qa-results-chromium.json).
+Unit tests: 6/6 passed (unchanged source of validation.js).
+
+T01 Responsive layout & reference comparison (320/390/768/1440)                       PARTIAL
+  PASSED on the stand-in build in Chromium at 1440x900, 768x1024, 390x844, 320x700: scrollWidth == viewport (no horizontal
+  overflow), no elements outside viewport, no text overflow, no overlapping cards/header items, illustration ratio 1.765
+  (undistorted), side padding 120px desktop / 24px mobile, desktop hero two columns, mobile hero stacked, 768 two-column hero
+  with 3 cards (206px) and 2-column form. Reference comparison = visual + measured geometry (no pixel diff; references not
+  bundled). Known intentional differences: 44px inputs/8px radius (ref 40/6), Arial vs DejaVu rendering, reference's clipped
+  button label/eyebrow overlap not reproduced. PENDING: same checks on the real Vite production build.
+  Evidence: Desktop-1440.png, Tablet-768.png, Mobile-390.png, Mobile-320.png
+T02 Navigation anchors                                                                PARTIAL (passed on stand-in)
+  PASSED at 1440 and 390: header Register -> #registration, hero Register interest -> #registration, desktop Capabilities ->
+  #capabilities (target in view); mobile hides Capabilities and header button reads "Register". PENDING: production build.
+T03 Validation (empty, bad email, whitespace, short, missing capability)              PARTIAL (passed on stand-in)
+  PASSED at 1440 and 390: 4 errors on empty submit, focus on first invalid field, values preserved, email/whitespace/short/
+  missing/forged-option all rejected, errors clear when fixed. Unit tests 6/6. Evidence: Form-Validation.png, Form-Validation-390.png
+T04 Valid fictional registration                                                      PARTIAL (passed on stand-in)
+  PASSED: exact text "Thank you for registering your interest."; helper text present; ZERO network requests on submit; no
+  navigation/reload; form cleared; localStorage/sessionStorage/cookies empty. Evidence: Form-Confirmation.png, Form-Confirmation-390.png
+T05 Keyboard, focus, labels, error association, alt text, live confirmation, contrast  PARTIAL (passed on stand-in)
+  PASSED: Tab order, 3px focus outline on every control, Enter-to-submit focuses first invalid field, labels, aria-invalid +
+  aria-describedby, live region mounted before submit, alt text, landmarks/headings (1 h1, 2 h2, 3 h3), controls >= 44px,
+  contrast AA for all text pairs including the fixed eyebrow/numbers (#00756F on #E8F3F0 = 4.9:1; was 4.35:1 FAILED in
+  Phase 1). NOT EXECUTED: axe-core (EVIDENCE/axe-PENDING.txt), screen-reader testing. Evidence: Keyboard-Focus-1440.png
+T06 Core flow in Chromium + Firefox/Edge; no console errors                           PARTIAL
+  Chromium 158: PASSED, zero console errors/warnings/failed requests/CSP violations at all viewports and after form flows.
+  Firefox: NOT EXECUTED. Edge: NOT EXECUTED. Evidence: Cross-Browser-STATUS.txt
+SEC Security headers / noindex (extra, requested in Phase 2)                          PASSED (locally served)
+  With vercel.json headers applied locally: CSP, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS,
+  X-Robots-Tag, meta robots noindex, robots.txt all present; no CSP violations while rendering and submitting the form.
+  PENDING: confirm on the live Vercel URL (`curl.exe -I <url>`; console shows no CSP violations).
+T07 Production build, preview, Lighthouse mobile Performance > 85                     PARTIAL
+  Build/preview/audits: PASSED per owner's local run (Section A). Assistant did not run them (no registry).
+  Lighthouse: NOT EXECUTED — NO score claimed. Supplementary, NOT Lighthouse: raw Chromium probe on stand-in bundle
+  (390px mobile, 1.6 Mbps/150 ms, 4x CPU): FCP 1940 ms, LCP 2052 ms, CLS 0; 65.8 KB gzip payload (EVIDENCE/perf-probe-standin.txt).
+  Evidence: Lighthouse-PENDING.txt (exact command).
+T08 Live deployment and GitHub reviewer access                                        PENDING (owner)
+
+=====================================================================================================
+REMAINING WINDOWS COMMANDS (PowerShell, project root, with your package-lock.json in place)
+=====================================================================================================
+npm ci ; npm test ; npm run build ; npm audit --omit=dev ; npm audit
+npm i --no-save playwright axe-core ; npx playwright install chromium firefox
+node qa/run-qa.mjs dist EVIDENCE chromium ; node qa/run-qa.mjs dist EVIDENCE firefox ; node qa/axe-audit.mjs dist EVIDENCE chromium
+npm run preview   (new window)  ->  npx lighthouse http://localhost:4173 --form-factor=mobile --only-categories=performance --output=html --output=json --output-path=./EVIDENCE/Lighthouse-Mobile --chrome-flags="--headless=new"
